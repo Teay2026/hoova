@@ -1,0 +1,124 @@
+{
+  "about": "The numbers both versions of Hoova share: what the bench must reach, and the constants of the behavior. Lengths in characters count what Swift calls a Character, a grapheme cluster, not UTF-16 units. On Windows, the Mac's points are effective pixels. Each group says where the Mac keeps it.",
+  "bench": {
+    "language": {
+      "answersInRequestedLanguageMin": 0.98,
+      "contextLanguageCases": "bench/cas-langue-contexte.json",
+      "contextLanguageRightMin": 6,
+      "contextLanguageCasesCount": 6
+    },
+    "keepAnIdea": {
+      "speedGainMin": 0.15,
+      "accuracyLossMaxPoints": 1,
+      "accuracyGainMinPoints": 3
+    },
+    "memoryBudget": {
+      "status": "proposed",
+      "machine8GB": 1500000000,
+      "machine16GB": 2500000000
+    },
+    "appMemoryWithoutLocalModelMax": 200000000,
+    "speed": {
+      "measures": "each model's measures in models.json: first word and answer, median and 95th percentile, on short passages and on a long page",
+      "windowsTargets": {
+        "status": "proposed",
+        "shortPassageFirstWordMaxMs": 500,
+        "shortPassageAnswerMaxMs": 2000,
+        "longPageFirstWordMaxMs": 2000
+      }
+    }
+  },
+  "behavior": {
+    "gesture": {
+      "from": "Sources/Hoova/DoubleTap.swift",
+      "maxPressMs": 300,
+      "maxGapMs": 400
+    },
+    "readingAtFirstPress": {
+      "from": "Sources/Hoova/AppDelegate.swift (explain)",
+      "maxMovePoints": 4,
+      "maxAgeMs": 1000
+    },
+    "selection": {
+      "from": "Sources/Hoova/SelectionGestures.swift, Sources/Hoova/AppDelegate.swift (rememberSelection)",
+      "recentSeconds": 30,
+      "readAfterMs": 80,
+      "prepareMaxCharacters": 200
+    },
+    "copy": {
+      "from": "Sources/Hoova/SelectionCopier.swift",
+      "clipboardChangeWaitMs": 300,
+      "textWaitMs": 300,
+      "minCharacters": 1,
+      "maxCharacters": 500
+    },
+    "shortContext": {
+      "from": "Sources/HoovaCore/TextReader.swift (isShort)",
+      "contextShorterThanTermPlusCharacters": 40
+    },
+    "wordFrame": {
+      "from": "Sources/Hoova/AppDelegate.swift (usable)",
+      "minSidePoints": 1,
+      "maxHeightPoints": 400,
+      "maxDistancePoints": 250
+    },
+    "card": {
+      "from": "Sources/Hoova/Popup.swift",
+      "closeDistancePoints": 260
+    },
+    "screenReading": {
+      "from": "Sources/HoovaCore/ScreenOCRReader.swift",
+      "bandHalfWidthPoints": 700,
+      "bandHalfHeightPoints": 500,
+      "nearestWordMaxPoints": 14
+    },
+    "paragraph": {
+      "from": "Sources/HoovaCore/TextAround.swift (paragraph), TextReader.swift, AccessibilityReader.swift, ScreenOCRReader.swift",
+      "hoverMaxCharacters": 700,
+      "selectionOrBlockMaxCharacters": 900
+    },
+    "textAround": {
+      "from": "Sources/HoovaCore/TextAround.swift",
+      "beginningMaxCharacters": 1500,
+      "beforeMaxCharacters": 10000,
+      "afterMaxCharacters": 3000
+    },
+    "promptBudget": {
+      "from": "Sources/HoovaCore/Explainer.swift, RemoteExplainer.swift (contextBudget), Prompts.swift (surroundings)",
+      "localCharacters": 3000,
+      "remoteCharacters": 12000,
+      "beginningFromCharacters": 4000,
+      "beginningMaxShare": 0.25,
+      "afterMaxShare": 0.25,
+      "benchVariable": "HOOVA_CONTEXT"
+    },
+    "explanationLanguage": {
+      "from": "Sources/HoovaCore/ExplanationLanguage.swift",
+      "beforeCharacters": 1500,
+      "afterCharacters": 500,
+      "minConfidence": 0.8,
+      "variantsCountTogether": true,
+      "benchVariable": "HOOVA_LANGUAGE"
+    },
+    "generation": {
+      "from": "Sources/HoovaCore/Explainer.swift, RemoteExplainer.swift",
+      "maxTokens": 110,
+      "temperature": 0,
+      "openAIKeepsItsTemperature": true
+    },
+    "dictionaryDefinitionMaxCharacters": {
+      "from": "Sources/HoovaCore/Grounding.swift (MacDictionary)",
+      "value": 160
+    },
+    "connectionWarmUp": {
+      "from": "Sources/HoovaCore/RemoteExplainer.swift (prepare)",
+      "minIntervalSeconds": 20,
+      "timeoutSeconds": 5
+    },
+    "unload": {
+      "from": "Sources/HoovaCore/Explainer.swift (idleDelay)",
+      "idleSeconds": 600,
+      "testVariable": "HOOVA_IDLE_SECONDS"
+    }
+  }
+}

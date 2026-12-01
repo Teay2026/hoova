@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Hoova's brain: what the term is, the question to the model, its language, and the engines that answer.
+       Nothing here depends on Windows or on the interface, so it builds and its tests run anywhere. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Hoova.Core</RootNamespace>
+    <AssemblyName>HoovaCore</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- The app is compiled ahead of time (Native AOT): no reflection here, and the analyzers say so if any creeps in. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <!-- The Windows job that stops llama-server with Hoova goes through LibraryImport, which generates unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HoovaCore.Tests" />
+  </ItemGroup>
+</Project>

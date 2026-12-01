@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <!-- Windows 11 only. -->
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RootNamespace>Hoova</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Hoova's icon in the executable too, drawn by the interface session. -->
+    <ApplicationIcon>Assets\AppIcon\AppIcon.ico</ApplicationIcon>
+    <Platforms>x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <!-- A packaged app (MSIX), described by Package.appxmanifest. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Win32 calls (raw input, windows, notification icon) through CsWin32, with pointers: no marshaling, AOT-safe. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Program.cs is the entry point: Hoova runs once. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <!-- Published builds are compiled ahead of time to native code: faster start, less memory.
+         Set for every configuration so the AOT analyzers flag unsafe code during development too. -->
+    <PublishAot>true</PublishAot>
+    <!-- The Mac's (NSHumanReadableCopyright in Resources/Info.plist), shown by « À propos de Hoova ». -->
+    <Copyright>© 2026 Youness Tahiri El Alaoui</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Hoova's icon, drawn by the interface session: the app list at every size Windows asks for, for a light and a
+         dark taskbar; the tiles and the Store logo the package declares; and AppIcon.ico, for the title bars. -->
+    <Content Include="Assets\AppIcon\*" />
+    <!-- Nunito, the rounded font of the brand (OFL), with its license, and the notification-area icons for a light and
+         a dark taskbar: drawn by the interface session. -->
+    <Content Include="Assets\Fonts\*" />
+    <Content Include="Assets\Tray\**\*.ico" />
+    <!-- The full licenses of the components, opened by « À propos de Hoova ». -->
+    <Content Include="Licenses.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The brain: the question to the model, its language, and the engines that answer. -->
+    <ProjectReference Include="..\HoovaCore\HoovaCore.csproj" />
+  </ItemGroup>
+
+  <!-- llama.cpp runs the local model. Its official builds (MIT license), version b12359, are kept out of the repository
+       and go into the package, in llama\: llama-server and what it loads on the processor alone, without the graphics
+       backends. x64: 46 MB, with one ggml-cpu library per processor family (checked by the core session on 25 November).
+       ARM64: llama-b12359-bin-win-cpu-arm64.zip, its SHA-256 checked against GitHub's on 30 November, one ggml-cpu. -->
+  <PropertyGroup>
+    <LlamaCppDir Condition="'$(LlamaCppDir)' == ''">$(USERPROFILE)\HoovaDev\llama.cpp\b12359</LlamaCppDir>
+    <LlamaCppArm64Dir Condition="'$(LlamaCppArm64Dir)' == ''">$(USERPROFILE)\HoovaDev\llama.cpp\b12359-arm64</LlamaCppArm64Dir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Platform)' == 'x64'">
+    <LlamaCpp Include="$(LlamaCppDir)\llama-server.exe;$(LlamaCppDir)\llama-server-impl.dll;$(LlamaCppDir)\llama-common.dll;$(LlamaCppDir)\llama.dll;$(LlamaCppDir)\mtmd.dll;$(LlamaCppDir)\ggml.dll;$(LlamaCppDir)\ggml-base.dll;$(LlamaCppDir)\ggml-cpu-*.dll;$(LlamaCppDir)\libomp.dll" />
+    <Content Include="@(LlamaCpp)" Link="llama\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(Platform)' == 'ARM64'">
+    <LlamaCpp Include="$(LlamaCppArm64Dir)\llama-server.exe;$(LlamaCppArm64Dir)\llama-server-impl.dll;$(LlamaCppArm64Dir)\llama-common.dll;$(LlamaCppArm64Dir)\llama.dll;$(LlamaCppArm64Dir)\mtmd.dll;$(LlamaCppArm64Dir)\ggml.dll;$(LlamaCppArm64Dir)\ggml-base.dll;$(LlamaCppArm64Dir)\ggml-cpu.dll;$(LlamaCppArm64Dir)\libomp.dll" />
+    <Content Include="@(LlamaCpp)" Link="llama\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The full Windows App SDK brings Windows ML and its engine (onnxruntime.dll, 22.5 MB, and DirectML.dll, 17.8 MB):
+       Hoova never calls them, so they are left out of the app and its package (30 November). -->
+  <Target Name="LeaveOutMachineLearning" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)" Condition="'%(Filename)' == 'onnxruntime' or '%(Filename)' == 'DirectML'" />
+      <RuntimeCopyLocalItems Remove="@(RuntimeCopyLocalItems)" Condition="'%(Filename)' == 'onnxruntime' or '%(Filename)' == 'DirectML'" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWin32" Version="0.3.371" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <!-- Lets 'dotnet run' register and start the app as a package, without Visual Studio. -->
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="0.8.0" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

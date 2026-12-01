@@ -89,6 +89,10 @@ Sur Mac « froid », la mémoire est remplie avant chaque cas (`memory_pressure`
 
 Chaque explication de l'app ajoute aussi ses temps, sans aucun texte lu, à `~/Library/Application Support/Hoova/mesures.jsonl`, et ses étapes apparaissent dans Instruments (Points of Interest). En mode test, chaque explication est aussi ajoutée automatiquement, au format du banc d'essai, à `cas-perso.jsonl`, dans le même dossier ; elle reste sur le Mac.
 
+## Windows
+
+Hoova pour Windows 11 arrive sur le Microsoft Store. Son code est dans [`windows/`](windows/) : voir [windows/README.md](windows/README.md) pour le construire.
+
 ## Contribuer, sécurité et licence
 
 - Pour contribuer : [CONTRIBUTING.md](CONTRIBUTING.md). Pour signaler une faille, en privé : [SECURITY.md](SECURITY.md).

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Hoova.Views.AboutView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <!-- The credits of the Mac's About panel, in the size of the captions of Windows. -->
+        <Style x:Key="CreditStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="LineHeight" Value="17" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="IsTextSelectionEnabled" Value="True" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="NoteStyle" TargetType="TextBlock" BasedOn="{StaticResource CreditStyle}">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- On the background of the window (Mica, the engine's), as the Mac's standard panel: Hoova, the name, the version,
+         the credits, the copyright. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel MaxWidth="380" Margin="20,28,20,22" HorizontalAlignment="Center">
+            <Grid x:Name="Icon" Width="72" Height="72" HorizontalAlignment="Center" />
+            <TextBlock x:Name="AppName" Text="Hoova" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" Margin="0,10,0,0" />
+            <TextBlock x:Name="VersionText" Style="{StaticResource NoteStyle}" Margin="0,2,0,0" />
+            <TextBlock x:Name="License" Style="{StaticResource CreditStyle}" Margin="0,20,0,0" />
+            <TextBlock x:Name="Model" Style="{StaticResource CreditStyle}" Margin="0,12,0,0" />
+            <TextBlock x:Name="Disclaimer" Style="{StaticResource CreditStyle}" Margin="0,12,0,0" />
+            <TextBlock x:Name="Components" Style="{StaticResource CreditStyle}" Margin="0,12,0,0" />
+            <TextBlock x:Name="LicensesText" Style="{StaticResource CreditStyle}" Margin="0,12,0,0" />
+            <HyperlinkButton x:Name="LicensesLink" FontSize="12" HorizontalAlignment="Center" Margin="0,2,0,0" />
+            <TextBlock x:Name="CopyrightText" Style="{StaticResource NoteStyle}" Margin="0,14,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

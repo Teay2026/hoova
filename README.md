@@ -73,6 +73,10 @@ open build/Hoova.app
 
 The script signs Hoova with a Developer ID certificate if your keychain has one, otherwise with your Apple Development certificate, so macOS keeps its permissions from one build to the next. Without a certificate, `SIGN_IDENTITY=- ./scripts/build-app.sh` signs it ad hoc, and macOS asks for the permissions again after each build.
 
+## Windows
+
+Hoova for Windows 11 is coming to the Microsoft Store. Its code is in [`windows/`](windows/): see [windows/README.md](windows/README.md) to build it.
+
 ## How it works
 
 1. **The gesture** (`Sources/Hoova/DoubleTap.swift`): two short taps on ⌃ alone. Shortcuts with ⌃ still work. The card opens on the second tap.
@@ -95,4 +99,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability privately, see
 - Hoova's code is under the MIT license ([LICENSE](LICENSE)), © 2026 Youness Tahiri El Alaoui. Its name, logo, mascot and icon are not: see [TRADEMARKS.md](TRADEMARKS.md).
 - Gemma 4 is made by Google, under the Apache 2.0 license.
 - Hoova is built with MLX, MLX Swift, AnyLanguageModel, swift-transformers and other open-source libraries. They're all listed in "About Hoova", and their full licenses ship inside the app (`Contents/Resources/Licenses`).
+- Hoova for Windows is built with llama.cpp, the Windows App SDK and .NET: their full licenses are in [`windows/Hoova/Licenses.txt`](windows/Hoova/Licenses.txt).
 - `bench/cas-wikipedia.json` contains text from Wikipedia, under the CC BY-SA 4.0 license.

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Hoova.Views.CardView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:views="using:Hoova.Views">
+
+    <UserControl.Resources>
+        <Style x:Key="LineStyle" TargetType="TextBlock">
+            <Setter Property="LineStackingStrategy" Value="BlockLineHeight" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="ContextStyle" TargetType="TextBlock" BasedOn="{StaticResource LineStyle}">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="LineHeight" Value="14" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+        </Style>
+    </UserControl.Resources>
+
+    <!-- The card, and the transparent room around it: Hoova stands on its top edge, and hops. -->
+    <Grid x:Name="Around" Padding="10,30,10,12">
+        <Grid x:Name="Card" Width="340" VerticalAlignment="Top">
+            <!-- "Pastel doux": mint at the top left, lavender at the top right and peach at the bottom, on cream or night. -->
+            <Border x:Name="BaseLayer" CornerRadius="18" />
+            <Border x:Name="MintLayer" CornerRadius="18" />
+            <Border x:Name="IrisLayer" CornerRadius="18" />
+            <Border x:Name="PeachLayer" CornerRadius="18" BorderThickness="1" />
+
+            <!-- From top to bottom: the title of the page, the term and its source, then the explanation. -->
+            <StackPanel x:Name="Explanation" Padding="15,12,15,13" Spacing="5">
+                <StackPanel x:Name="ContextLine" Orientation="Horizontal">
+                    <TextBlock x:Name="ContextStart" Style="{StaticResource ContextStyle}" />
+                    <TextBlock x:Name="ContextTitle" Style="{StaticResource ContextStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ContextEnd" Style="{StaticResource ContextStyle}" />
+                </StackPanel>
+                <Rectangle x:Name="ContextBar" Width="150" Height="8" RadiusX="4" RadiusY="4" Margin="0,2.5" HorizontalAlignment="Left" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Term" Style="{StaticResource LineStyle}" FontSize="16" LineHeight="20" FontWeight="ExtraBold"
+                               MaxLines="2" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Rectangle x:Name="TermBar" Width="120" Height="13" RadiusX="6.5" RadiusY="6.5" Margin="0,3.5" HorizontalAlignment="Left" />
+                    <Border x:Name="Badge" Grid.Column="1" VerticalAlignment="Center" Padding="7,2.5" CornerRadius="10" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <Path x:Name="Sparkle" Width="8" Height="8" VerticalAlignment="Center" StrokeThickness="1.4"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M0 4H8M1.17 1.17L6.83 6.83M4 0V8M6.83 1.17L1.17 6.83" />
+                            <TextBlock x:Name="BadgeLabel" Style="{StaticResource LineStyle}" FontSize="11.5" LineHeight="13" FontWeight="Bold"
+                                       TextWrapping="NoWrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <!-- The explanation: it is selected with the mouse, and gives the word under the pointer (Hoova on Hoova). -->
+                <RichTextBlock x:Name="Body" FontSize="13.5" LineHeight="18" LineStackingStrategy="BlockLineHeight" TextWrapping="Wrap"
+                               IsTextSelectionEnabled="True">
+                    <Paragraph x:Name="BodyParagraph" />
+                </RichTextBlock>
+                <StackPanel x:Name="TextBars" Spacing="7" Margin="0,4">
+                    <Rectangle x:Name="TextBar" Width="290" Height="9" RadiusX="4.5" RadiusY="4.5" HorizontalAlignment="Left" />
+                    <Rectangle x:Name="ShortTextBar" Width="230" Height="9" RadiusX="4.5" RadiusY="4.5" HorizontalAlignment="Left" />
+                </StackPanel>
+            </StackPanel>
+
+            <!-- A message, in Hoova's voice, instead of an explanation. -->
+            <StackPanel x:Name="Message" Padding="15,12,15,13" Spacing="3" Visibility="Collapsed">
+                <TextBlock x:Name="MessageTitle" Style="{StaticResource LineStyle}" FontSize="15" LineHeight="19" FontWeight="ExtraBold" />
+                <TextBlock x:Name="MessageText" Style="{StaticResource LineStyle}" FontSize="12.5" LineHeight="16" />
+                <TextBlock x:Name="MessageDetail" Style="{StaticResource LineStyle}" FontSize="11" LineHeight="14" MaxLines="2"
+                           TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+            </StackPanel>
+
+            <!-- The aura of the final awakening, which bursts out behind Hoova at a click, centered on it. -->
+            <Canvas x:Name="AuraBurst" Width="64.17" Height="64.17" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,-46.08,-2.08,0" IsHitTestVisible="False" Visibility="Collapsed" />
+
+            <!-- Hoova, on the top edge of the card, at its right: what passes under the edge is hidden. It takes the pointer:
+                 it smiles when hovered, and reacts to a click. -->
+            <Grid x:Name="Seat" Width="28" Height="28" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-28,16,0"
+                  Background="Transparent">
+                <Grid.Clip>
+                    <RectangleGeometry Rect="-662,-372,700,400" />
+                </Grid.Clip>
+                <views:MascotView x:Name="Mascot">
+                    <views:MascotView.RenderTransform>
+                        <CompositeTransform x:Name="MascotPlace" CenterX="14" CenterY="28" />
+                    </views:MascotView.RenderTransform>
+                </views:MascotView>
+            </Grid>
+
+            <!-- The sparkles of Hoova awakening, at a click, in front of it, centered on it. -->
+            <Canvas x:Name="Sparks" Width="90" Height="90" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Margin="0,-59,-15,0" IsHitTestVisible="False" Visibility="Collapsed" />
+        </Grid>
+    </Grid>
+</UserControl>

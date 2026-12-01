@@ -2,6 +2,8 @@
 
 Hoova's code is open source, under the MIT license ([LICENSE](LICENSE)). Its name, its logo, its mascot and its app icon are not. They belong to Youness Tahiri El Alaoui, all rights reserved.
 
+On Windows, they are the files of `windows/Hoova/Views/Mascot/` (the mascot, its poses and the wordmark), which say so at their top too, and the images of the app icon and of the notification-area icon, in `windows/Hoova/Assets/AppIcon/` and `windows/Hoova/Assets/Tray/`.
+
 The files that draw them say so at their top: "All rights reserved. Not covered by the MIT license." They are `Sources/Hoova/Mascot.swift` (the mascot, its poses, the logo and the menu bar icon) and the layers of the app icon, in `Resources/AppIcon.icon/`.
 
 ## What you can do

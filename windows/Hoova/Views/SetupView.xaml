@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="Hoova.Views.SetupView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- « Une nuit, une lune »: the whole window, 600 x 612, its title bar of 32 included; the sky goes up to the top. -->
+    <Grid x:Name="Root" Width="600" Height="612">
+        <!-- The sky: a night (dark) or a pastel dawn (light), gray until Hoova wakes up; its colors come back step by step. -->
+        <Grid x:Name="Sky" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+            <Rectangle x:Name="AwakeSky" />
+            <Rectangle x:Name="AsleepSky" />
+            <Rectangle x:Name="MintGlow" Opacity="0" />
+            <Rectangle x:Name="IrisGlow" Opacity="0" />
+            <Rectangle x:Name="PeachGlow" Opacity="0" />
+            <Rectangle x:Name="GoldGlow" Opacity="0" />
+            <Canvas x:Name="Stars" />
+            <Canvas x:Name="Sparkles" />
+            <Canvas x:Name="Streak" />
+        </Grid>
+
+        <!-- The screen of the step: its title, its words, and what is done there. Nothing under the title bar. -->
+        <Grid x:Name="Screen" Margin="24,54,24,62" />
+
+        <!-- The moons of the steps at the left, the buttons at the right. -->
+        <Grid Height="30" VerticalAlignment="Bottom" Margin="20,0,20,16">
+            <StackPanel x:Name="Moons" Orientation="Horizontal" Spacing="9" VerticalAlignment="Center" HorizontalAlignment="Left" />
+            <StackPanel x:Name="Buttons" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" />
+        </Grid>
+    </Grid>
+</UserControl>

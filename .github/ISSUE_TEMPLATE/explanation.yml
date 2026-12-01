@@ -1,0 +1,46 @@
+name: Wrong or inappropriate explanation
+description: An explanation from Hoova's AI that is wrong, offensive or inappropriate.
+title: "[Explanation] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. Please don't paste private text: the word, the kind of app, and what went wrong are enough.
+  - type: input
+    id: word
+    attributes:
+      label: The word or sentence
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Mac
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hoova's version
+      description: In "About Hoova".
+  - type: dropdown
+    id: ai
+    attributes:
+      label: The AI
+      options:
+        - Gemma 4 E2B (built-in)
+        - Gemma 4 E4B (built-in)
+        - Ollama
+        - OpenAI
+        - Anthropic
+        - Gemini
+        - Mistral
+  - type: textarea
+    id: what
+    attributes:
+      label: What was wrong or inappropriate?
+    validations:
+      required: true

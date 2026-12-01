@@ -1,0 +1,3 @@
+# Everything in shared/ is read byte for byte by the macOS app, the Windows app and their tests.
+# Keep LF line endings on every platform, whatever core.autocrlf says.
+* text eol=lf

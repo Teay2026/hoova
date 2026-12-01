@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Hoova/Hoova.csproj" />
+  <Project Path="HoovaCore/HoovaCore.csproj" />
+  <Project Path="HoovaCore.Tests/HoovaCore.Tests.csproj" />
+</Solution>
