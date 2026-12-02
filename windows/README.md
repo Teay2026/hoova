@@ -1,6 +1,6 @@
 # Hoova for Windows
 
-Hoova for Windows 11, coming to the Microsoft Store. It's the same app as on the Mac: point at a word, or select a sentence, then tap Ctrl twice, and read what it means right there.
+Hoova for Windows 11, on the [Microsoft Store](https://apps.microsoft.com/detail/9PKNWZ7WTR46). It's the same app as on the Mac: point at a word, or select a sentence, then tap Ctrl twice, and read what it means right there.
 
 ## Build it yourself
 

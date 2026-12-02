@@ -18,6 +18,8 @@
 <p align="center">
   <a href="https://github.com/Teay2026/hoova/releases/latest/download/Hoova.dmg"><b>Télécharger pour Mac</b></a>
   &nbsp;·&nbsp;
+  <a href="https://apps.microsoft.com/detail/9PKNWZ7WTR46"><b>Télécharger pour Windows</b></a>
+  &nbsp;·&nbsp;
   <a href="https://hoova-app.github.io">Site</a>
   &nbsp;·&nbsp;
   <a href="README.md">Read in English</a>
@@ -91,7 +93,7 @@ Chaque explication de l'app ajoute aussi ses temps, sans aucun texte lu, à `~/L
 
 ## Windows
 
-Hoova pour Windows 11 arrive sur le Microsoft Store. Son code est dans [`windows/`](windows/) : voir [windows/README.md](windows/README.md) pour le construire.
+Hoova pour Windows 11 est sur le [Microsoft Store](https://apps.microsoft.com/detail/9PKNWZ7WTR46). Son code est dans [`windows/`](windows/) : voir [windows/README.md](windows/README.md) pour le construire.
 
 ## Contribuer, sécurité et licence
 

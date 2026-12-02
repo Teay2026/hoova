@@ -18,6 +18,8 @@
 <p align="center">
   <a href="https://github.com/Teay2026/hoova/releases/latest/download/Hoova.dmg"><b>Download for Mac</b></a>
   &nbsp;·&nbsp;
+  <a href="https://apps.microsoft.com/detail/9PKNWZ7WTR46"><b>Download for Windows</b></a>
+  &nbsp;·&nbsp;
   <a href="https://hoova-app.github.io">Website</a>
   &nbsp;·&nbsp;
   <a href="README.fr.md">Lire en français</a>
@@ -75,7 +77,7 @@ The script signs Hoova with a Developer ID certificate if your keychain has one,
 
 ## Windows
 
-Hoova for Windows 11 is coming to the Microsoft Store. Its code is in [`windows/`](windows/): see [windows/README.md](windows/README.md) to build it.
+Hoova for Windows 11 is on the [Microsoft Store](https://apps.microsoft.com/detail/9PKNWZ7WTR46). Its code is in [`windows/`](windows/): see [windows/README.md](windows/README.md) to build it.
 
 ## How it works
 
